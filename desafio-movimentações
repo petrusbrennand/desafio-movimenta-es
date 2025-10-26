@@ -1,0 +1,81 @@
+#include <stdio.h>
+#include <ctype.h>
+
+// Função que converte letra (a-h) para número (1-8)
+int coluna_para_numero(char c) {
+    return tolower(c) - 'a' + 1;
+}
+
+// Função que converte número (1-8) para letra (a-h)
+char numero_para_coluna(int n) {
+    return 'a' + (n - 1);
+}
+
+// Mostra movimentos possíveis da torre
+void movimentos_torre(char coluna, int linha) {
+    printf("\nMovimentos possíveis da Torre em %c%d:\n", coluna, linha);
+    for (int i = 1; i <= 8; i++) {
+        if (i != linha)
+            printf("%c%d ", coluna, i);
+    }
+    for (char c = 'a'; c <= 'h'; c++) {
+        if (c != coluna)
+            printf("%c%d ", c, linha);
+    }
+    printf("\n");
+}
+
+// Mostra movimentos possíveis do bispo
+void movimentos_bispo(char coluna, int linha) {
+    printf("\nMovimentos possíveis do Bispo em %c%d:\n", coluna, linha);
+    int col = coluna_para_numero(coluna);
+    for (int i = 1; i <= 8; i++) {
+        for (int j = 1; j <= 8; j++) {
+            if (abs(col - i) == abs(linha - j) && !(i == col && j == linha)) {
+                printf("%c%d ", numero_para_coluna(i), j);
+            }
+        }
+    }
+    printf("\n");
+}
+
+// Mostra movimentos possíveis do cavalo
+void movimentos_cavalo(char coluna, int linha) {
+    printf("\nMovimentos possíveis do Cavalo em %c%d:\n", coluna, linha);
+    int col = coluna_para_numero(coluna);
+    int mov_col[] = {2, 1, -1, -2, -2, -1, 1, 2};
+    int mov_lin[] = {1, 2, 2, 1, -1, -2, -2, -1};
+
+    for (int i = 0; i < 8; i++) {
+        int nova_col = col + mov_col[i];
+        int nova_lin = linha + mov_lin[i];
+        if (nova_col >= 1 && nova_col <= 8 && nova_lin >= 1 && nova_lin <= 8) {
+            printf("%c%d ", numero_para_coluna(nova_col), nova_lin);
+        }
+    }
+    printf("\n");
+}
+
+int main() {
+    char peca[10];
+    char coluna;
+    int linha;
+
+    printf("Digite a peça (torre, bispo ou cavalo): ");
+    scanf("%s", peca);
+
+    printf("Digite a posição atual (ex: d4): ");
+    scanf(" %c%d", &coluna, &linha);
+
+    if (strcmp(peca, "torre") == 0) {
+        movimentos_torre(coluna, linha);
+    } else if (strcmp(peca, "bispo") == 0) {
+        movimentos_bispo(coluna, linha);
+    } else if (strcmp(peca, "cavalo") == 0) {
+        movimentos_cavalo(coluna, linha);
+    } else {
+        printf("Peça inválida!\n");
+    }
+
+    return 0;
+}
